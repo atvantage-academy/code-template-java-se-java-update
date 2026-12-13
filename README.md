@@ -205,6 +205,15 @@ veröffentlicht sie auf GitHub Pages – bei jedem Push auf `main` und bei jeder
 an einem Pull Request. Wie man sie lokal erzeugt, steht in
 [`.github/pages/README-local.md`](.github/pages/README-local.md).
 
+Die Versionsauswahl der Seite ordnet die Lösungen nach der Reihenfolge der Übungen im
+Kurs, nicht nach der Nummer des Pull Requests. Dafür beginnt der Titel jedes Pull
+Requests mit dem Index der Übung in eckigen Klammern: der Gruppe der Materialübersicht
+(1 Überblick, 2 Neuerungen (Syntax), 3 Neuerungen (API), 4 Inkompatibilitäten (Bauzeit),
+5 Inkompatibilitäten (Laufzeit), 6 Schwerpunktthemen) und der Nummer des Ordners darin,
+etwa `[2.4] Musterlösung: …` für `neuerungen/syntax/04-var`. Gestapelte Lösungen einer
+Übung tragen denselben Index und stehen nach ihrer Nummer. In der Auswahl erscheint der
+Index nicht.
+
 ## Gut zu wissen
 
 **Eine Warnung zu `sun.misc.Unsafe` beim Start von Maven** auf JDK 24 oder neuer

@@ -6,6 +6,7 @@ import hashlib
 import html
 import json
 import os
+import re
 import shutil
 import subprocess
 import urllib.request
@@ -76,6 +77,10 @@ JAVA_SOURCE_ROOTS = ("src/main/java", "src/test/java")
 # Draft-PR gegen main; nur diese PRs erscheinen auf der Seite. Baut eine Lösung
 # auf einer anderen auf, zielt ihr PR auf deren Branch (loesung/…).
 SOLUTION_BRANCH_PREFIX = "loesung/"
+# Index der Übung im Konzept, vorn im Titel des PR: "[2.4] Musterlösung: …" – Gruppe der
+# Materialübersicht und Nummer des Ordners darin. Er bestimmt die Reihenfolge der
+# Versionsauswahl und wird dort nicht angezeigt.
+EXERCISE_INDEX = re.compile(r"^\[(\d+(?:\.\d+)*)\]\s*")
 
 LOCAL_PR_ID = "lokal"
 STATUS_LABELS = {"A": "hinzugefügt", "M": "geändert", "D": "gelöscht"}
@@ -632,7 +637,11 @@ def render_sidebar(version: Version, versions: list[Version]) -> str:
 
 
 def load_prs() -> list[dict]:
-  """Die Musterlösungen: offene PRs aus loesung/…, in der Reihenfolge ihrer Nummern.
+  """Die Musterlösungen: offene PRs aus loesung/…, in der Reihenfolge der Übungen.
+
+  Den Index der Übung trägt der Titel des PR vorn in eckigen Klammern
+  ("[2.4] Musterlösung: …"); bei gleichem Index – gestapelte Lösungen einer Übung – und
+  für PRs ohne Index, die danach stehen, entscheidet die Nummer.
 
   Gemergte PRs sind in diesem Repo Änderungen am Startstand, keine Lösungen –
   sie erscheinen nicht.
@@ -664,9 +673,12 @@ def load_prs() -> list[dict]:
       print(f"PR #{item['number']}: Commit {sha} fehlt lokal, PR wird übersprungen.")
       continue
 
+    title = item.get("title", "")
+    index = EXERCISE_INDEX.match(title)
     target.append({
       "number": int(item["number"]),
-      "title": item.get("title", ""),
+      "index": tuple(int(n) for n in index.group(1).split(".")) if index else None,
+      "title": title[index.end():] if index else title,
       "state": state,
       "sha": sha,
       "mergedAt": item.get("mergedAt") or "",
@@ -675,7 +687,7 @@ def load_prs() -> list[dict]:
       "baseBranch": item.get("baseRefName", ""),
     })
 
-  open_prs.sort(key=lambda pr: pr["number"])
+  open_prs.sort(key=lambda pr: (pr["index"] is None, pr["index"] or (), pr["number"]))
   merged_prs.sort(key=lambda pr: pr["mergedAt"], reverse=True)
   return open_prs + merged_prs
 
@@ -789,6 +801,19 @@ def render_overview(version: Version) -> str:
   return render_shell(version.title, version, content)
 
 
+def render_code_frame(table: str, copy_file: bool) -> str:
+  """Rahmen um eine Codeansicht: scrollt nicht mit, trägt die Kopierknöpfe.
+
+  copy_file setzt den Knopf für die ganze Datei (oben rechts); die Knöpfe
+  für neue Zeilen im Diff setzt site.js je zusammenhängendem Abschnitt.
+  """
+  button = (
+    '<button type="button" class="copy-btn copy-file" data-copy-file '
+    'title="Datei kopieren" aria-label="Datei kopieren"></button>'
+  ) if copy_file else ""
+  return f'<div class="code-frame">{button}<div class="code-scroll">{table}</div></div>'
+
+
 def render_code_table(path: str, text: str) -> str:
   rows = [
     f'<tr><td class="code-line-number">{number}</td>'
@@ -866,9 +891,10 @@ def render_source(path: str, version: Version) -> str:
     if new_text is None:
       final = '<div class="p-3 text-body-secondary">Die Datei wurde gelöscht.</div>'
     else:
-      final = render_code_table(path, new_text)
+      final = render_code_frame(render_code_table(path, new_text), copy_file=True)
+    changes_table = render_diff_table(path, diff_rows(path, old_text, new_text))
     body = (
-      f'<div data-diff-view="changes">{render_diff_table(path, diff_rows(path, old_text, new_text))}</div>'
+      f'<div data-diff-view="changes">{render_code_frame(changes_table, copy_file=False)}</div>'
       f'<div data-diff-view="full" class="d-none">{final}</div>'
     )
     toggle = render_full_toggle("fileFullToggle")
@@ -879,7 +905,7 @@ def render_source(path: str, version: Version) -> str:
       '</div>'
     )
   elif new_text is not None:
-    body = render_code_table(path, new_text)
+    body = render_code_frame(render_code_table(path, new_text), copy_file=True)
   else:
     body = '<div class="p-3 text-body-secondary">Binärdatei – keine Textansicht.</div>'
 
@@ -899,7 +925,7 @@ def render_source(path: str, version: Version) -> str:
         </span>
     </div>
     {preview}
-    <div class="code-scroll">{body}</div>
+    {body}
 </div>
 """
   return render_shell(path, version, content)
