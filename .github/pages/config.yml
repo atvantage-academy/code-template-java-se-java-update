@@ -4,6 +4,8 @@
 
 # Kopf der Startseite.
 title: "Übungsprojekt Java-Update"
+# Zeile über dem Titel jeder Seite.
+subtitle: "Java / Maven"
 intro: "Startstand der Übungen auf main. Die Musterlösungen stehen in der Versionsauswahl."
 
 # Dateiendungen, deren Inhalt die Suche durchsucht. Ohne Angabe: alle Textdateien.
