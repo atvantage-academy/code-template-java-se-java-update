@@ -1,0 +1,65 @@
+# Seitenfassung der Musterlösungen – Konfiguration für den Generator aus
+# atvantage-academy/academy-toolbox (actions/solution-pages). Fortschreiben mit
+# did solutions config im Konzept-Repo; title, intro, search und der branch je Lösung bleiben.
+
+# Kopf der Startseite.
+title: "Übungsprojekt Java-Update"
+intro: "Startstand der Übungen auf main. Die Musterlösungen stehen in der Versionsauswahl."
+
+# Dateiendungen, deren Inhalt die Suche durchsucht. Ohne Angabe: alle Textdateien.
+search: [".java"]
+
+# Die Lösungen in der Reihenfolge der Schulung, mit dem Titel der Übung. Die Seite einer Lösung
+# liegt unter ihrem Branch: …/loesung/«übung»/. Offene PRs aus loesung/…, die hier fehlen, folgen
+# am Ende in der Reihenfolge des Stapels.
+solutions:
+  - branch: "loesung/private-interface-methoden"
+    title: "Private Interface-Methoden"
+  - branch: "loesung/unbenannte-variablen"
+    title: "Unbenannte Variablen"
+  - branch: "loesung/var"
+    title: "Lokale Typinferenz mit var"
+  - branch: "loesung/switch-expressions"
+    title: "Switch Expressions"
+  - branch: "loesung/text-bloecke"
+    title: "Text-Blöcke"
+  - branch: "loesung/records"
+    title: "Records"
+  - branch: "loesung/pattern-matching"
+    title: "Pattern Matching"
+  - branch: "loesung/sealed-classes"
+    title: "Sealed Classes"
+  - branch: "loesung/kompakte-quelldateien"
+    title: "LTS 25 – Kompakte Quelldateien"
+  - branch: "loesung/markdown-javadoc"
+    title: "LTS 25 – Markdown in Javadoc"
+  - branch: "loesung/flexible-konstruktoren"
+    title: "LTS 25 – Flexible Konstruktoren"
+  - branch: "loesung/collection-factories"
+    title: "Collection Factories und Sequenced Collections"
+  - branch: "loesung/scoped-values"
+    title: "LTS 25 – Scoped Values"
+  - branch: "loesung/unterstrich"
+    title: "_ als Bezeichner"
+  - branch: "loesung/eingeschraenkte-bezeichner"
+    title: "Eingeschränkte Bezeichner (yield)"
+  - branch: "loesung/sequenced"
+    title: "Sequenced Collections gegen eigene Methoden"
+  - branch: "loesung/datumsformat"
+    title: "Datumsformate mit CLDR"
+  - branch: "loesung/zeitstempel"
+    title: "Genauere Zeitstempel"
+  - branch: "loesung/jaxb"
+    title: "Entfernte Java-EE-Module (JAXB)"
+  - branch: "loesung/reflection"
+    title: "Reflection auf JDK-Interna"
+  - branch: "loesung/security-manager"
+    title: "Der Security Manager"
+  - branch: "loesung/zeichensatz"
+    title: "UTF-8 als Standard-Zeichensatz"
+  - branch: "loesung/modulsystem"
+    title: "Schwerpunkt Modulsystem – die Bestellexporte modularisieren"
+  - branch: "loesung/virtual-threads"
+    title: "Virtual Threads – umstellen und messen"
+  - branch: "loesung/virtual-threads-pinning"
+    title: "Virtual Threads – Pinning mit ReentrantLock beheben"

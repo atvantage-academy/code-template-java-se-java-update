@@ -200,19 +200,17 @@ Auf einem Lösungsbranch `loesung/«modul»` laufen diese drei nicht. Dort prüf
 stattdessen **Lösung auf JDK 21 und 25** genau das Modul der Übung – streng, jeder
 Testfehler ist ein Fehler.
 
-[`pages.yml`](.github/workflows/pages.yml) erzeugt die Seite mit den Lösungen und
-veröffentlicht sie auf GitHub Pages – bei jedem Push auf `main` und bei jeder Änderung
-an einem Pull Request. Wie man sie lokal erzeugt, steht in
-[`.github/pages/README-local.md`](.github/pages/README-local.md).
+[`pages.yml`](.github/workflows/pages.yml) erzeugt die Seite mit den Lösungen mit dem
+Werkzeug aus [academy-toolbox](https://github.com/atvantage-academy/academy-toolbox) und veröffentlicht sie auf GitHub Pages – bei jedem Push auf `main` und
+bei jeder Änderung an einem Pull Request. Die Seite einer Lösung liegt unter ihrem Branch,
+etwa `…/code-template-java-se-java-update/loesung/var/`. Wie man sie lokal erzeugt, steht
+in der [README der Toolbox](https://github.com/atvantage-academy/academy-toolbox#lokale-vorschau).
 
 Die Versionsauswahl der Seite ordnet die Lösungen nach der Reihenfolge der Übungen im
-Kurs, nicht nach der Nummer des Pull Requests. Dafür beginnt der Titel jedes Pull
-Requests mit dem Index der Übung in eckigen Klammern: der Gruppe der Materialübersicht
-(1 Überblick, 2 Neuerungen (Syntax), 3 Neuerungen (API), 4 Inkompatibilitäten (Bauzeit),
-5 Inkompatibilitäten (Laufzeit), 6 Schwerpunktthemen) und der Nummer des Ordners darin,
-etwa `[2.4] Musterlösung: …` für `neuerungen/syntax/04-var`. Gestapelte Lösungen einer
-Übung tragen denselben Index und stehen nach ihrer Nummer. In der Auswahl erscheint der
-Index nicht.
+Kurs, nicht nach der Nummer des Pull Requests: Reihenfolge und Titel stehen unter
+`solutions` in [`.github/pages/config.yml`](.github/pages/config.yml), in der Reihenfolge
+der Materialübersicht. Eine neue Lösung bekommt dort ihren Eintrag an der Stelle ihrer
+Übung; fehlt er, erscheint sie am Ende.
 
 ## Gut zu wissen
 
